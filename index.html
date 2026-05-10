@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madrasa Habit Tracker</title>
+  <meta name="description" content="Premium habit tracker for Madrasa students — daily habits, leaderboard, and Quran reading logs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════ LOGIN PAGE ═══════════════ -->
+  <div id="page-login" class="page active">
+    <div class="login-bg">
+      <div class="login-card fade-in">
+        <div class="login-logo">
+          <div class="logo-circle">
+            <span class="logo-icon">☽</span>
+          </div>
+        </div>
+        <h1 class="login-title">Madrasa<br/><span class="accent">Habit Tracker</span></h1>
+        <p class="login-sub">Select your name to continue</p>
+        <div class="student-scroll-box" id="student-scroll-box">
+          <!-- JS populated -->
+        </div>
+        <button id="login-btn" class="btn-primary" onclick="doLogin()">Enter ›</button>
+        <p class="login-footer">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ MAIN APP ═══════════════ -->
+  <div id="page-app" class="page">
+
+    <!-- NAV -->
+    <nav class="navbar">
+      <div class="nav-brand">
+        <span class="nav-icon">☽</span>
+        <span class="nav-title">Madrasa Tracker</span>
+      </div>
+      <div class="nav-tabs">
+        <button class="nav-tab active" id="tab-home" onclick="showTab('home')">🏠 Home</button>
+        <button class="nav-tab" id="tab-quran" onclick="showTab('quran')">📖 Quran</button>
+        <button class="nav-tab" id="tab-leaderboard" onclick="showTab('leaderboard')">🏆 Leaderboard</button>
+      </div>
+      <div class="nav-user">
+        <span id="nav-student-name" class="nav-student"></span>
+        <input type="file" id="photo-upload-input" accept="image/jpeg,image/png,image/webp" onchange="handlePhotoUpload(event)" />
+        <button class="btn-upload-photo" onclick="document.getElementById('photo-upload-input').click()">📷 Photo</button>
+        <button class="btn-logout" onclick="doLogout()">Logout</button>
+      </div>
+    </nav>
+
+    <!-- ═══ HOME TAB ═══ -->
+    <div id="tab-content-home" class="tab-content active">
+      <div class="container">
+
+        <!-- Greeting -->
+        <div class="greeting-card fade-in">
+          <div class="greeting-left">
+            <p class="greeting-date" id="greeting-date"></p>
+            <h2 class="greeting-name">السَّلَامُ عَلَيْكُمْ, <span id="greeting-student"></span> 👋</h2>
+            <p class="greeting-quote">"Verily, with every hardship comes ease." — Quran 94:5</p>
+          </div>
+          <div class="greeting-score-box">
+            <p class="score-label">Today's Score</p>
+            <p class="score-number" id="today-score">0</p>
+            <p class="score-max" id="today-max">/ 0 pts</p>
+          </div>
+        </div>
+
+        <!-- Today's Habits -->
+        <section class="section">
+          <div class="section-header">
+            <h3 class="section-title">📋 Today's Habits</h3>
+            <span class="section-badge" id="habit-progress-badge">0 / 0 done</span>
+          </div>
+          <div class="habits-grid" id="habits-grid">
+            <!-- JS generated -->
+          </div>
+        </section>
+
+        <!-- Mini Leaderboard on Home -->
+        <section class="section">
+          <div class="section-header">
+            <h3 class="section-title">🏆 Class Leaderboard</h3>
+            <button class="btn-link" onclick="showTab('leaderboard')">See All ›</button>
+          </div>
+          <div id="home-leaderboard" class="leaderboard-mini">
+            <!-- JS generated -->
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- ═══ QURAN TAB ═══ -->
+    <div id="tab-content-quran" class="tab-content">
+      <div class="container">
+
+        <div class="page-header fade-in">
+          <h2 class="page-title">📖 Quran Reading</h2>
+          <p class="page-sub">Log your daily recitation and earn marks</p>
+        </div>
+
+        <!-- Weekly Qari Badge -->
+        <div class="qari-banner" id="qari-banner">
+          <div class="qari-crown">👑</div>
+          <div class="qari-info">
+            <p class="qari-label">This Week's Best Qari</p>
+            <p class="qari-name" id="qari-name">—</p>
+          </div>
+          <div class="qari-marks">
+            <p class="qari-pts" id="qari-pts">0 pts</p>
+          </div>
+        </div>
+
+        <!-- Log Form -->
+        <section class="section">
+          <div class="section-header">
+            <h3 class="section-title">📝 Log Today's Reading</h3>
+          </div>
+          <div class="quran-form card">
+            <div class="form-row">
+              <div class="form-group">
+                <label>From Surah</label>
+                <input type="text" id="q-from" placeholder="e.g. Al-Fatiha" />
+              </div>
+              <div class="form-group">
+                <label>To Surah</label>
+                <input type="text" id="q-to" placeholder="e.g. Al-Baqarah" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Pages Read</label>
+                <input type="number" id="q-pages" min="1" max="604" placeholder="e.g. 5" />
+              </div>
+              <div class="form-group">
+                <label>Juz</label>
+                <input type="number" id="q-juz" min="1" max="30" placeholder="e.g. 1" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Reading Quality (Stars)</label>
+              <div class="star-picker" id="star-picker">
+                <span class="star" data-val="1" onclick="setStar(1)">★</span>
+                <span class="star" data-val="2" onclick="setStar(2)">★</span>
+                <span class="star" data-val="3" onclick="setStar(3)">★</span>
+                <span class="star" data-val="4" onclick="setStar(4)">★</span>
+                <span class="star" data-val="5" onclick="setStar(5)">★</span>
+              </div>
+            </div>
+            <button class="btn-primary" onclick="logQuranReading()">Save Reading ›</button>
+          </div>
+        </section>
+
+        <!-- Reading Logs -->
+        <section class="section">
+          <div class="section-header">
+            <h3 class="section-title">📜 My Reading Logs</h3>
+          </div>
+          <div id="quran-logs" class="quran-logs-list">
+            <!-- JS generated -->
+          </div>
+        </section>
+
+        <!-- Weekly Qari Board -->
+        <section class="section">
+          <div class="section-header">
+            <h3 class="section-title">🌟 Weekly Qari Board</h3>
+          </div>
+          <div id="weekly-qari-board" class="leaderboard-mini">
+            <!-- JS generated -->
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- ═══ LEADERBOARD TAB ═══ -->
+    <div id="tab-content-leaderboard" class="tab-content">
+      <div class="container">
+        <div class="page-header fade-in">
+          <h2 class="page-title">🏆 Class Leaderboard</h2>
+          <p class="page-sub">Overall ranking based on habits + Quran marks</p>
+        </div>
+        <div class="leaderboard-podium" id="podium">
+          <!-- Top 3 podium -->
+        </div>
+        <div class="leaderboard-full" id="full-leaderboard">
+          <!-- JS generated -->
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end page-app -->
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
